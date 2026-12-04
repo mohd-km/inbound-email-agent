@@ -1,0 +1,13 @@
+{
+  "name": "inbound-email-agent",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Single-owner verified email-to-agent bridge that checks sender identity, runs your local coding CLI, and returns structured replies with an audit trail.",
+  "scripts": {
+    "demo": "node server.mjs",
+    "start": "node webhook.mjs",
+    "setup": "node setup.mjs"
+  },
+  "license": "MIT"
+}

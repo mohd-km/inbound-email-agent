@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inbound Email Agent</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="mail-app">
+    <header class="mail-head">
+      <div>
+        <span class="mail-badge">SINGLE-OWNER VERIFIED GATE</span>
+        <h1>Inbound Email Agent</h1>
+      </div>
+      <div class="allow-pill">Allowlist: owner@domain.dev</div>
+    </header>
+
+    <div class="mtabs" role="tablist">
+      <button type="button" class="mtab is-on" data-tab="inbox">Simulate Email</button>
+      <button type="button" class="mtab" data-tab="audit">Audit Log (<span id="audit-count">2</span>)</button>
+    </div>
+
+    <section class="mpanel" id="tab-inbox">
+      <div class="preset-label">Quick test scenarios</div>
+      <div class="preset-row">
+        <button type="button" class="pbtn" data-preset="owner">Verified owner task</button>
+        <button type="button" class="pbtn" data-preset="forward">Forwarded flight PDF</button>
+        <button type="button" class="pbtn pbtn-warn" data-preset="stranger">Unverified sender (blocked)</button>
+      </div>
+
+      <form id="mail-form" class="mail-form">
+        <div class="field-row">
+          <label>From<input type="email" id="f-from" value="owner@domain.dev" required /></label>
+          <label>Subject<input type="text" id="f-subj" value="Summarize Q4 cloud spend and flag anomalies" required /></label>
+        </div>
+        <label>Email body<textarea id="f-body" rows="3">Check this month's hosting bills, list any jump above 15%, and send me a 3-bullet summary.</textarea></label>
+        <button type="submit" class="send-btn">Deliver to /inbound webhook</button>
+      </form>
+
+      <div class="result-card" id="result-card">
+        <div class="res-head">
+          <span class="status-pill status-ok" id="res-status">READY</span>
+          <span class="res-route" id="res-route">Waiting for inbound webhook payload</span>
+        </div>
+        <div class="res-body" id="res-body">Pick a scenario or edit the email above and click Deliver to test the sender verification gate and local CLI dispatch.</div>
+      </div>
+    </section>
+
+    <section class="mpanel" id="tab-audit" hidden>
+      <div id="audit-list" class="audit-list"></div>
+    </section>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
