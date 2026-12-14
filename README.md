@@ -4,7 +4,7 @@ A single-owner verified email-to-agent bridge that lets you email tasks or forwa
 
 Unverified senders are rejected at the gate with HTTP 403 before any model or tool ever sees the payload, and verified emails execute without polluting long-term memory.
 
-This standalone MIT-licensed edition is adapted from the inbound email front door behind my [Digital Brain](https://brain.mohammed-km.in) setup (alongside [Telegram Agent](https://telegram.mohammed-km.in), [AI Voice Desk](https://voice.mohammed-km.in), and [MCP Connector Hub](https://mcp.mohammed-km.in)), with personal addresses and private routing removed so anyone can run it locally with zero package dependencies.
+This standalone MIT-licensed edition is adapted from the inbound email front door behind my [Digital Brain](https://brain.mohammed-km.in) setup (alongside [Telegram Agent](https://telegram.mohammed-km.in), [Call Agent](https://call.mohammed-km.in), [Live Voice Assistant](https://talk.mohammed-km.in), and [MCP Connector Hub](https://mcp.mohammed-km.in)), with personal addresses and private routing removed so anyone can run it locally with zero package dependencies.
 
 [Try the demo](https://mail.mohammed-km.in) · [Mohammed KM Projects](https://www.mohammed-km.in/projects)
 
