@@ -1,72 +1,56 @@
-import http from 'http';
-import fs from 'fs';
-import path from 'path';
-import { spawn } from 'child_process';
-import { fileURLToPath } from 'url';
+import { appendFileSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { spawn } from 'node:child_process';
+import { authenticatedMailbox, createIntake, createWebhook, pollMailbox } from './intake.mjs';
 
-const root = path.dirname(fileURLToPath(import.meta.url));
-const envPath = path.join(root, '.env');
-if (fs.existsSync(envPath)) {
-  for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
-    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
-    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^['"]|['"]$/g, '');
-  }
+try { process.loadEnvFile(); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+const port = Number(process.env.PORT ?? 4176);
+const host = process.env.HOST ?? '127.0.0.1';
+const data = process.env.DATA_DIR ?? 'data';
+const agentCli = process.env.AGENT_CLI ?? 'claude';
+const polling = process.argv.includes('--poll-once');
+if (!polling && Buffer.byteLength(process.env.WEBHOOK_SECRET ?? '') < 16) {
+  throw new Error('Configure WEBHOOK_SECRET with at least 16 bytes');
 }
 
-const port = Number(process.env.PORT || 4176);
-const allowed = new Set((process.env.ALLOWED_SENDERS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean));
-const secret = process.env.WEBHOOK_SECRET || '';
-const agentCli = process.env.AGENT_CLI || 'claude';
-
-function appendAudit(entry) {
-  const dir = path.join(root, 'data');
-  fs.mkdirSync(dir, { recursive: true });
-  fs.appendFileSync(path.join(dir, 'audit.jsonl'), JSON.stringify({ ts: new Date().toISOString(), ...entry }) + '\n');
-}
+mkdirSync(data, { recursive: true, mode: 0o700 });
+const intake = createIntake({
+  filename: join(data, 'intake.sqlite'),
+  allowedSenders: (process.env.ALLOWED_SENDERS ?? '').split(','),
+  audit: entry => appendFileSync(join(data, 'audit.jsonl'),
+    JSON.stringify({ ts: new Date().toISOString(), ...entry }) + '\n', { mode: 0o600 }),
+  submit: ({ subject, text }) => runAgent(`Execute this verified owner email instruction and return a concise structured answer. Do not write email content into long-term memory.\nSubject: ${subject}\nBody:\n${text}`)
+});
 
 function runAgent(prompt) {
-  return new Promise(resolve => {
-    const args = agentCli === 'codex' ? ['exec', prompt] : ['-p', prompt];
-    const child = spawn(agentCli, args, { stdio: ['ignore', 'pipe', 'pipe'] });
+  return new Promise((resolve, reject) => {
+    const args = agentCli === 'codex' ? ['exec', '-'] : ['-p', prompt];
+    const signal = AbortSignal.timeout(120_000);
+    const child = spawn(agentCli, args, { stdio: ['pipe', 'pipe', 'ignore'], signal });
     let out = '';
-    child.stdout.on('data', c => { out += c; });
-    child.stderr.on('data', c => { out += c; });
-    child.on('error', () => resolve(`Configured CLI "${agentCli}" not found on PATH. Install it or set AGENT_CLI in .env.`));
-    child.on('close', code => resolve(out.trim() || `Completed with exit code ${code}.`));
+    child.stdin.on('error', () => {});
+    child.stdin.end(agentCli === 'codex' ? prompt : undefined);
+    child.stdout.on('data', chunk => {
+      out += chunk;
+      if (out.length > 1024 * 1024) {
+        child.kill('SIGKILL');
+        reject(new Error('CLI output exceeded the limit'));
+      }
+    });
+    child.on('error', reject);
+    child.on('close', code => code === 0 && out.trim() ? resolve(out.trim()) : reject(new Error('CLI failed')));
   });
 }
 
-http.createServer(async (req, res) => {
-  if (req.method !== 'POST' || (req.url || '').split('?')[0] !== '/inbound') {
-    res.writeHead(404); res.end('POST /inbound'); return;
-  }
-  if (secret && req.headers['x-webhook-secret'] !== secret) {
-    appendAudit({ status: 'rejected', reason: 'bad_secret' });
-    res.writeHead(401, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ ok: false, error: 'Invalid webhook secret' }));
-    return;
-  }
-  let raw = '';
-  for await (const chunk of req) raw += chunk;
-  let payload;
-  try { payload = JSON.parse(raw || '{}'); } catch { res.writeHead(400); res.end('Invalid JSON'); return; }
-
-  const sender = String(payload.from || payload.sender || '').toLowerCase().trim();
-  const subject = String(payload.subject || '(no subject)').trim();
-  const text = String(payload.text || payload.body || '').trim();
-
-  if (!allowed.has(sender)) {
-    appendAudit({ status: 'blocked', sender, subject, reason: 'sender_not_verified' });
-    res.writeHead(403, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ ok: false, blocked: true, reason: 'Sender not on verified allowlist' }));
-    return;
-  }
-
-  const prompt = `Execute this verified owner email instruction and return a concise structured answer. Do not write email content into long-term memory.\nSubject: ${subject}\nBody:\n${text}`;
-  const reply = await runAgent(prompt);
-  appendAudit({ status: 'executed', sender, subject, cli: agentCli });
-  res.writeHead(200, { 'Content-Type': 'application/json' });
-  res.end(JSON.stringify({ ok: true, sender, subject, reply }));
-}).listen(port, '127.0.0.1', () => {
-  console.log(`Inbound Email Agent webhook listening on http://127.0.0.1:${port}/inbound`);
-});
+if (polling) {
+  try {
+    const mailbox = authenticatedMailbox({ endpoint: process.env.MAILBOX_ENDPOINT, token: process.env.MAILBOX_TOKEN, taskAddress: process.env.MAILBOX_TASK_ADDRESS });
+    const results = await pollMailbox(mailbox, intake, entry => console.error(JSON.stringify(entry)));
+    console.log(JSON.stringify({ processed: results.length }));
+    if (results.some(result => result.status === 'submission-uncertain')) process.exitCode = 1;
+  } finally { intake.close(); }
+} else {
+  createWebhook({ intake, secret: process.env.WEBHOOK_SECRET }).listen(port, host, () => {
+    console.log(`Listening on ${host}:${port}/inbound`);
+  });
+}
