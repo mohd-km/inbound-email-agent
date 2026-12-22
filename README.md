@@ -1,5 +1,7 @@
 # Inbound Email Agent
 
+The [Personal Operating System showcase](https://mail.mohammed-km.in/) previews verified email intake and delivery to Discord `#memory`.
+
 A standalone, single-owner email-to-agent bridge. It accepts authenticated webhook requests or polls an authenticated mailbox adapter, checks the sender allowlist and hands authorized instructions to a local job queue or coding CLI.
 
 [Try the demo](https://mail.mohammed-km.in)
