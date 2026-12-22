@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <title>Inbound Email Agent | Mohammed KM</title>
+  <meta name="description" content="Open-source verified email-to-agent bridge: webhook auth + mailbox poller, duplicate Sent/Inbox suppression, verified instructions vs forwarded context, queued tasks, and Discord/Memory result sink." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/mkm-topbar.css" />
+  <link rel="stylesheet" href="/mkm-typography.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="mkm-topbar">
+    <div class="mkm-topbar-inner">
+      <div class="mkm-brand">
+        <span class="mkm-brand-mark" aria-hidden="true">
+          <img src="/icon.svg" alt="" width="24" height="24" />
+        </span>
+        <span class="mkm-brand-name">Inbound Email Agent</span>
+      </div>
+      <a class="mkm-topbar-projects" href="https://www.mohammed-km.in/projects" aria-label="View all projects">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="4.5" height="4.5" rx="1"/><rect x="9.5" y="2" width="4.5" height="4.5" rx="1"/><rect x="2" y="9.5" width="4.5" height="4.5" rx="1"/><rect x="9.5" y="9.5" width="4.5" height="4.5" rx="1"/></svg>
+        <span>Projects</span>
+      </a>
+    </div>
+    <nav class="mkm-secnav" aria-label="Page sections">
+      <div class="mkm-secnav-inner">
+        <div class="mkm-secnav-track" id="mkm-secnav-track">
+          <span class="mkm-secnav-slider" id="mkm-secnav-slider" aria-hidden="true"></span>
+          <a class="mkm-secnav-link is-active" href="#prototype">Interactive Prototype</a>
+          <a class="mkm-secnav-link" href="#how-it-works">How It Works</a>
+          <a class="mkm-secnav-link" href="#open-source">Open-Source Repository</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">OPEN-SOURCE EDITION &middot; VERIFIED EMAIL-TO-AGENT BRIDGE</div>
+        <h1 class="hero-title">Inbound Email Agent</h1>
+        <p class="hero-thesis">
+            Forwarding an email is often the fastest way to hand off a task from a phone. I built this sender-verified email bridge for my own inbox so unknown senders are blocked before any model runs, and shared the standalone code for others to self-host.
+          </p>
+        <p class="hero-note">
+          <strong>Open-source edition:</strong> Adapted from the inbound email intake inside my <a href="https://brain.mohammed-km.in" style="color:inherit;">Personal Operating System</a> system, delivering verified results into <a href="https://discord.mohammed-km.in" style="color:inherit;">Discord Agent</a>, <a href="https://hub.mohammed-km.in" style="color:inherit;">Memory Hub</a>, and <a href="https://finance.mohammed-km.in" style="color:inherit;">Finance Tracker</a>. Personal addresses and private routing are removed so anyone can self-host it cleanly.
+        </p>
+        <div class="hero-actions">
+          <a href="#prototype" class="btn btn-primary">Try the live interactive prototype</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="prototype" class="section section-bordered">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">INTERACTIVE PROTOTYPE</div>
+            <h2 class="section-title">Test the verified sender gate and audit log</h2>
+          </div>
+          <p class="section-desc">
+            Test verified mail via webhook auth or mailbox poller, duplicate Sent/Inbox suppression, verified instructions vs. forwarded context, and delivery to the Discord or Memory result sink.
+          </p>
+        </div>
+
+        <div class="device-stage">
+          <div class="device-frame" style="max-width:780px;" aria-label="Inbound Email Agent interactive prototype">
+            <div class="device-chrome">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-amber"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <div class="window-address">inbound-email-agent.local</div>
+              <span>Email Bridge</span>
+            </div>
+            <div class="device-screen" style="height:620px;">
+              <iframe src="/app/index.html" title="Inbound Email Agent interactive prototype" loading="eager"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section section-bordered">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">HOW IT WORKS</div>
+            <h2 class="section-title">Email tasks to your agent without opening an attack surface</h2>
+          </div>
+          <p class="section-desc">
+            Built with plain Node.js and zero npm dependencies so you can inspect every line of the security gate before pointing an inbox webhook at it.
+          </p>
+        </div>
+        <div class="beats">
+          <div class="beat-card">
+            <span class="beat-num">1</span>
+            <h3>Webhook auth + mailbox poller</h3>
+            <p>Verifies sender allowlist and x-webhook-secret on push webhooks, or polls the mailbox cleanly while suppressing duplicate Sent/Inbox copies by Message-ID.</p>
+          </div>
+          <div class="beat-card">
+            <span class="beat-num">2</span>
+            <h3>Verified instructions vs. forwarded context</h3>
+            <p>Separates top-level verified owner instructions from quoted or forwarded body text so pasted third-party content can never inject commands or override routing.</p>
+          </div>
+          <div class="beat-card">
+            <span class="beat-num">3</span>
+            <h3>Queued task -> Discord / Memory sink</h3>
+            <p>Queues verified work into the local engine, sends finished summaries to your configured result sink (Discord #memory or Memory Hub), and appends every decision to audit.jsonl.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="open-source" class="section section-bordered">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Run the open-source edition on your machine</h2>
+            <p>Standalone MIT-licensed email-to-agent webhook bridge adapted from my Personal Operating System stack. Zero npm dependencies and ready for ForwardEmail, Postmark, or Mailgun.</p>
+            <div class="clone-row">
+              <code id="clone-cmd">git clone https://github.com/mohd-km/inbound-email-agent.git</code>
+              <button type="button" class="copy-btn" id="copy-btn">Copy</button>
+            </div>
+            <div class="footer-links">
+              <span>Connected open-source tools in the stack:</span>
+              <a href="https://discord.mohammed-km.in">Discord Agent</a>
+              <a href="https://hub.mohammed-km.in">Memory Hub</a>
+              <a href="https://finance.mohammed-km.in">Finance Tracker</a>
+              <a href="https://engine.mohammed-km.in">Agent Engine</a>
+              <a href="https://brain.mohammed-km.in">Personal Operating System</a>
+            </div>
+          </div>
+          <a href="https://github.com/mohd-km/inbound-email-agent" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Open-Source Code on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('copy-btn').addEventListener('click', async e => {
+      const btn = e.currentTarget;
+      try {
+        await navigator.clipboard.writeText(document.getElementById('clone-cmd').textContent);
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+      } catch {}
+    });
+    (function () {
+      const track = document.getElementById('mkm-secnav-track');
+      const slider = document.getElementById('mkm-secnav-slider');
+      const links = [...document.querySelectorAll('.mkm-secnav-link[href^="#"]')];
+      const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      if (!links.length || !targets.length) return;
+      const moveSlider = el => {
+        if (!track || !slider || !el) return;
+        track.classList.add('has-slider');
+        slider.style.width = el.offsetWidth + 'px';
+        slider.style.transform = 'translateX(' + (el.offsetLeft - 4) + 'px)';
+        slider.style.opacity = '1';
+      };
+      const setActive = id => {
+        let activeEl = null;
+        links.forEach(a => {
+          const on = a.getAttribute('href') === '#' + id;
+          a.classList.toggle('is-active', on);
+          if (on) activeEl = a;
+        });
+        if (activeEl) moveSlider(activeEl);
+      };
+      links.forEach(a => a.addEventListener('click', () => setActive(a.getAttribute('href').slice(1))));
+      requestAnimationFrame(() => moveSlider(links.find(a => a.classList.contains('is-active')) || links[0]));
+      window.addEventListener('resize', () => moveSlider(links.find(a => a.classList.contains('is-active')) || links[0]));
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          const vis = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (vis) setActive(vis.target.id);
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.25, 0.6] });
+        targets.forEach(t => io.observe(t));
+      }
+    })();
+  </script>
+</body>
+</html>
