@@ -20,7 +20,7 @@ test('section links keep their target and support hash-free scrolling', () => {
   for (const [, id] of html.matchAll(/class="mkm-secnav-link[^"]*" href="#([^"]+)"/g)) {
     assert.ok(html.includes('id="' + id + '"'), id);
   }
-  assert.match(html, /<script defer src="\/section-nav\.js\?v=20261223-lg1"><\/script>/);
+  assert.match(html, /<script defer src="\/section-nav\.js\?v=20261223-f1"><\/script>/);
   const nav = fs.readFileSync(path.join(__dirname, '../showcase/section-nav.js'), 'utf8');
   assert.match(nav, /event\.preventDefault\(\)/);
   assert.match(nav, /history\.replaceState/);

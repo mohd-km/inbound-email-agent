@@ -172,7 +172,6 @@ html { scroll-behavior: smooth; }
 .mkm-topbar-projects { margin-left: auto; flex-shrink: 0; }
 @media (max-width: 640px) {
   .mkm-topbar-inner { gap: 10px !important; padding: 10px 14px; }
-  .mkm-brand-name { font-size: 17px; line-height: 1.2; }
 }
 
 /* Compact mobile topbar. */
@@ -187,7 +186,6 @@ html { scroll-behavior: smooth; }
     min-width: 0;
   }
   .mkm-brand-name {
-    font-size: clamp(14.5px, 4.1vw, 17px);
     line-height: 1.18;
   }
   .mkm-topbar-projects {

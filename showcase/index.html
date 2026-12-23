@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/mkm-topbar.css?v=20261223-lg1" />
-  <link rel="stylesheet" href="/mkm-typography.css?v=20261223-lg1" />
-  <link rel="stylesheet" href="/styles.css?v=20261223-lg1" />
+  <link rel="stylesheet" href="/mkm-topbar.css?v=20261223-f1" />
+  <link rel="stylesheet" href="/mkm-typography.css?v=20261223-f1" />
+  <link rel="stylesheet" href="/styles.css?v=20261223-f1" />
 </head>
 <body>
   <header class="mkm-topbar">
@@ -45,8 +45,7 @@
       <div class="container">
         <div class="eyebrow">EMAIL TASKS</div>
         <h1 class="hero-title">Inbound Email Agent</h1>
-        <p class="hero-thesis">I built a way to send work to an assistant by forwarding an email. My mail service verifies the sender, then the app checks whether that address has permission to start a task.</p>
-        <p class="hero-thesis">When a message carries an ID, the app records it before handing over the work. If the mail service sends the same ID again, I can see what happened to the first request without starting a second one.</p>
+        <p class="hero-thesis">Inbound Email Agent turns emails from approved senders into tasks for an assistant. It checks that the mail provider verified the sender and that the address is allowed to start work. When an email arrives with a message ID, the agent records it before starting the task and reports the existing request if the provider sends that ID again.</p>
         <div class="hero-actions">
           <a href="#prototype" class="btn btn-primary">Try the live interactive prototype</a>
         </div>
@@ -75,7 +74,7 @@
               <span>Email Bridge</span>
             </div>
             <div class="device-screen" style="height:620px;">
-              <iframe src="/app/index.html?v=20261223-lg1" title="Inbound Email Agent interactive prototype" loading="eager"></iframe>
+              <iframe src="/app/index.html?v=20261223-f1" title="Inbound Email Agent interactive prototype" loading="eager"></iframe>
             </div>
           </div>
         </div>
@@ -219,6 +218,6 @@
     });
 
   </script>
-  <script defer src="/section-nav.js?v=20261223-lg1"></script>
+  <script defer src="/section-nav.js?v=20261223-f1"></script>
 </body>
 </html>
