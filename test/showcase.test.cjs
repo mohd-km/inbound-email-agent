@@ -9,7 +9,9 @@ test('each related tool has a demo and public source link', () => {
   assert.equal(rows.length, 5);
   for (const [, row] of rows) {
     assert.match(row, /href="https:\/\/[a-z-]+\.mohammed-km\.in\/?"[^>]*>View<\/a>/);
-    assert.match(row, /href="https:\/\/github\.com\/mohd-km(?:\/[a-z-]+|\?tab=repositories&amp;type=public)"[^>]*>GitHub<\/a>/);
+    assert.equal((row.match(/<a /g) || []).length, 2);
+    assert.match(row, /class="mkm-view"/);
+    assert.match(row, /class="mkm-gh-link" href="https:\/\/github\.com\/mohd-km(?:\/[a-z-]+|\?tab=repositories&amp;type=public)" target="_blank" rel="noopener noreferrer">\s*<svg width="15" height="15"[^>]*aria-hidden="true">.*<\/svg>\s*<span>GitHub<\/span>\s*<\/a>/);
   }
   assert.ok(html.indexOf('>Connected Tools</h2>') < html.indexOf('>Open-Source Repository</h2>'));
 });
