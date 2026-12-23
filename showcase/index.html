@@ -31,8 +31,9 @@
       <div class="mkm-secnav-inner">
         <div class="mkm-secnav-track" id="mkm-secnav-track">
           <span class="mkm-secnav-slider" id="mkm-secnav-slider" aria-hidden="true"></span>
-          <a class="mkm-secnav-link is-active" href="#prototype">Interactive Prototype</a>
+          <a class="mkm-secnav-link is-active" href="#prototype" aria-current="location">Interactive Prototype</a>
           <a class="mkm-secnav-link" href="#how-it-works">How It Works</a>
+          <a class="mkm-secnav-link" href="#connected-tools">Connected Tools</a>
           <a class="mkm-secnav-link" href="#open-source">Open-Source Repository</a>
         </div>
       </div>
@@ -118,6 +119,68 @@
       </div>
     </section>
 
+    <section id="connected-tools" class="section section-bordered" aria-labelledby="connected-tools-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">OPEN-SOURCE DIGITAL BRAIN</div>
+            <h2 id="connected-tools-heading" class="section-title">Connected Tools</h2>
+          </div>
+          <p class="section-desc">
+            Inbound Email Agent pairs with these sibling open-source tools across capture, routing, and daily tracking. Open any tool below to try it.
+          </p>
+        </div>
+
+        <div class="surfaces-grid">
+          <article class="surface-card" style="--card-accent: #4f46e5;">
+            <div>
+              <h3>Discord Agent Desk</h3>
+              <p>Receives finished email summaries and verified task updates directly inside dedicated project channels.</p>
+            </div>
+            <div>
+              <a href="https://discord.mohammed-km.in" class="surface-btn">View</a>
+            </div>
+          </article>
+          <article class="surface-card" style="--card-accent: #d97706;">
+            <div>
+              <h3>Memory Hub</h3>
+              <p>Stores queued email tasks, active project queues, and review checkpoints in one central dashboard.</p>
+            </div>
+            <div>
+              <a href="https://hub.mohammed-km.in" class="surface-btn">View</a>
+            </div>
+          </article>
+          <article class="surface-card" style="--card-accent: #0f766e;">
+            <div>
+              <h3>Personal Finance Tracker</h3>
+              <p>Turns forwarded bank alerts and receipts into structured expense entries and monthly cashflow totals.</p>
+            </div>
+            <div>
+              <a href="https://finance.mohammed-km.in" class="surface-btn">View</a>
+            </div>
+          </article>
+          <article class="surface-card" style="--card-accent: #047857;">
+            <div>
+              <h3>Input Engine</h3>
+              <p>Shared conversational composer that dispatches follow-up edits and commands into the same local engine.</p>
+            </div>
+            <div>
+              <a href="https://input.mohammed-km.in" class="surface-btn">View</a>
+            </div>
+          </article>
+          <article class="surface-card" style="--card-accent: #1e40af;">
+            <div>
+              <h3>Digital Brain Architecture</h3>
+              <p>Interactive overview of how email, Discord, voice, and browser requests reach the same cloud and PC engines.</p>
+            </div>
+            <div>
+              <a href="https://brain.mohammed-km.in" class="surface-btn">View</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="open-source" class="section section-bordered">
       <div class="container">
         <div class="cta-box">
@@ -127,14 +190,6 @@
             <div class="clone-row">
               <code id="clone-cmd">git clone https://github.com/mohd-km/inbound-email-agent.git</code>
               <button type="button" class="copy-btn" id="copy-btn">Copy</button>
-            </div>
-            <div class="footer-links">
-              <span>Connected open-source tools in the stack:</span>
-              <a href="https://discord.mohammed-km.in">Discord Agent</a>
-              <a href="https://hub.mohammed-km.in">Memory Hub</a>
-              <a href="https://finance.mohammed-km.in">Finance Tracker</a>
-              <a href="https://engine.mohammed-km.in">Agent Engine</a>
-              <a href="https://brain.mohammed-km.in">Digital Brain Architecture</a>
             </div>
           </div>
           <a href="https://github.com/mohd-km/inbound-email-agent" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Open-Source Code on GitHub</a>
@@ -170,7 +225,12 @@
         links.forEach(a => {
           const on = a.getAttribute('href') === '#' + id;
           a.classList.toggle('is-active', on);
-          if (on) activeEl = a;
+          if (on) {
+            a.setAttribute('aria-current', 'location');
+            activeEl = a;
+          } else {
+            a.removeAttribute('aria-current');
+          }
         });
         if (activeEl) moveSlider(activeEl);
       };
