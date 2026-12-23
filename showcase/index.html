@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <title>Inbound Email Agent | Mohammed KM</title>
-  <meta name="description" content="Open-source verified email-to-agent bridge: webhook auth + mailbox poller, duplicate Sent/Inbox suppression, verified instructions vs forwarded context, queued tasks, and Discord/Memory result sink." />
+  <meta name="description" content="Forward an email with a short instruction, such as “summarise this invoice”. The assistant checks your address first, ignores duplicate messages and treats the forwarded email as reading material." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
@@ -43,14 +43,10 @@
   <main id="top">
     <section class="hero">
       <div class="container">
-        <div class="eyebrow">OPEN-SOURCE EDITION &middot; VERIFIED EMAIL-TO-AGENT BRIDGE</div>
+        <div class="eyebrow">EMAIL TASKS</div>
         <h1 class="hero-title">Inbound Email Agent</h1>
-        <p class="hero-thesis">
-            Forwarding an email is often the fastest way to hand off a task from a phone. I built this sender-verified email bridge for my own inbox so unknown senders are blocked before any model runs, and shared the standalone code for others to self-host.
-          </p>
-        <p class="hero-note">
-          <strong>Open-source edition:</strong> Adapted from the inbound email intake inside my <a href="https://brain.mohammed-km.in" style="color:inherit;">Digital Brain</a> system, delivering verified results into <a href="https://discord.mohammed-km.in" style="color:inherit;">Discord Agent</a>, <a href="https://hub.mohammed-km.in" style="color:inherit;">Memory Hub</a>, and <a href="https://finance.mohammed-km.in" style="color:inherit;">Finance Tracker</a>. Personal addresses and private routing are removed so anyone can self-host it cleanly.
-        </p>
+        <p class="hero-thesis">Forward an email with a short instruction, such as “summarise this invoice”. The assistant checks your address first, ignores duplicate messages and treats the forwarded email as reading material.</p>
+        <p class="hero-note"><strong>Open-source edition</strong> · Run it with your own inbox and choose which addresses can send tasks.</p>
         <div class="hero-actions">
           <a href="#prototype" class="btn btn-primary">Try the live interactive prototype</a>
         </div>
@@ -62,11 +58,9 @@
         <div class="section-head">
           <div>
             <div class="section-kicker">INTERACTIVE PROTOTYPE</div>
-            <h2 class="section-title">Test the verified sender gate and audit log</h2>
+            <h2 class="section-title">Try forwarding a sample email</h2>
           </div>
-          <p class="section-desc">
-            Test verified mail via webhook auth or mailbox poller, duplicate Sent/Inbox suppression, verified instructions vs. forwarded context, and delivery to the Discord or Memory result sink.
-          </p>
+          <p class="section-desc">Compare a message from an approved address with one from an unknown sender. Send the same message twice to see how the second copy is handled.</p>
         </div>
 
         <div class="device-stage">
@@ -93,27 +87,26 @@
         <div class="section-head">
           <div>
             <div class="section-kicker">HOW IT WORKS</div>
-            <h2 class="section-title">Email tasks to your agent without opening an attack surface</h2>
+            <h2 class="section-title">How the assistant checks each email</h2>
           </div>
           <p class="section-desc">
-            Built with plain Node.js and zero npm dependencies so you can inspect every line of the security gate before pointing an inbox webhook at it.
-          </p>
+            Only approved senders can start a task.</p>
         </div>
         <div class="beats">
           <div class="beat-card">
             <span class="beat-num">1</span>
-            <h3>Webhook auth + mailbox poller</h3>
-            <p>Verifies sender allowlist and x-webhook-secret on push webhooks, or polls the mailbox cleanly while suppressing duplicate Sent/Inbox copies by Message-ID.</p>
+            <h3>Check the sender</h3>
+            <p>The assistant checks the address and skips messages it has already seen.</p>
           </div>
           <div class="beat-card">
             <span class="beat-num">2</span>
-            <h3>Verified instructions vs. forwarded context</h3>
-            <p>Separates top-level verified owner instructions from quoted or forwarded body text so pasted third-party content can never inject commands or override routing.</p>
+            <h3>Separate instructions from quoted text</h3>
+            <p>Only the instruction you add above the forwarded email can start work.</p>
           </div>
           <div class="beat-card">
             <span class="beat-num">3</span>
-            <h3>Queued task -> Discord / Memory sink</h3>
-            <p>Queues verified work into the local engine, sends finished summaries to your configured result sink (Discord #memory or Memory Hub), and appends every decision to audit.jsonl.</p>
+            <h3>Send back the result</h3>
+            <p>The assistant sends the finished result to Discord or Memory Hub.</p>
           </div>
         </div>
       </div>
@@ -123,58 +116,61 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker">OPEN-SOURCE DIGITAL BRAIN</div>
+            <div class="section-kicker">RELATED PROJECTS</div>
             <h2 id="connected-tools-heading" class="section-title">Connected Tools</h2>
           </div>
-          <p class="section-desc">
-            Inbound Email Agent pairs with these sibling open-source tools across capture, routing, and daily tracking. Open any tool below to try it.
-          </p>
+          <p class="section-desc">Try a demo or open the source code for each tool.</p>
         </div>
 
         <div class="surfaces-grid">
           <article class="surface-card" style="--card-accent: #4f46e5;">
             <div>
               <h3>Discord Agent Desk</h3>
-              <p>Receives finished email summaries and verified task updates directly inside dedicated project channels.</p>
+              <p>Keep conversations and updates in a separate room for each project.</p>
             </div>
-            <div>
-              <a href="https://discord.mohammed-km.in" class="surface-btn">View</a>
+            <div class="tool-actions">
+                <a href="https://discord.mohammed-km.in" class="surface-btn">View</a>
+                <a href="https://github.com/mohd-km/discord-agent" class="surface-btn">GitHub</a>
             </div>
           </article>
           <article class="surface-card" style="--card-accent: #d97706;">
             <div>
               <h3>Memory Hub</h3>
-              <p>Stores queued email tasks, active project queues, and review checkpoints in one central dashboard.</p>
+              <p>Review tasks, open project files and approve requests in one place.</p>
             </div>
-            <div>
-              <a href="https://hub.mohammed-km.in" class="surface-btn">View</a>
+            <div class="tool-actions">
+                <a href="https://hub.mohammed-km.in" class="surface-btn">View</a>
+                <a href="https://github.com/mohd-km/memory-hub" class="surface-btn">GitHub</a>
             </div>
           </article>
           <article class="surface-card" style="--card-accent: #0f766e;">
             <div>
               <h3>Personal Finance Tracker</h3>
-              <p>Turns forwarded bank alerts and receipts into structured expense entries and monthly cashflow totals.</p>
+              <p>Track bills and review spending in one place.</p>
             </div>
-            <div>
-              <a href="https://finance.mohammed-km.in" class="surface-btn">View</a>
+            <div class="tool-actions">
+                <a href="https://finance.mohammed-km.in" class="surface-btn">View</a>
+                <a href="https://github.com/mohd-km/finance-tracker" class="surface-btn">GitHub</a>
             </div>
           </article>
           <article class="surface-card" style="--card-accent: #047857;">
             <div>
               <h3>Input Engine</h3>
-              <p>Shared conversational composer that dispatches follow-up edits and commands into the same local engine.</p>
+              <p>Switch between typing and speaking without losing your conversation.</p>
             </div>
-            <div>
-              <a href="https://input.mohammed-km.in" class="surface-btn">View</a>
+            <div class="tool-actions">
+                <a href="https://input.mohammed-km.in" class="surface-btn">View</a>
+                <a href="https://github.com/mohd-km/input-engine" class="surface-btn">GitHub</a>
             </div>
           </article>
           <article class="surface-card" style="--card-accent: #1e40af;">
             <div>
               <h3>Digital Brain Architecture</h3>
-              <p>Interactive overview of how email, Discord, voice, and browser requests reach the same cloud and PC engines.</p>
+              <p>See how notes, tasks and conversations stay connected across devices.</p>
             </div>
-            <div>
-              <a href="https://brain.mohammed-km.in" class="surface-btn">View</a>
+            <div class="tool-actions">
+                <a href="https://brain.mohammed-km.in" class="surface-btn">View</a>
+                <a href="https://github.com/mohd-km?tab=repositories&amp;type=public" class="surface-btn">GitHub</a>
             </div>
           </article>
         </div>
@@ -185,8 +181,8 @@
       <div class="container">
         <div class="cta-box">
           <div>
-            <h2>Run the open-source edition on your machine</h2>
-            <p>Standalone MIT-licensed email-to-agent webhook bridge adapted from my Digital Brain stack. Zero npm dependencies and ready for ForwardEmail, Postmark, or Mailgun.</p>
+            <h2>Open-Source Repository</h2>
+            <p>Download the code and follow the setup guide to run your own copy.</p>
             <div class="clone-row">
               <code id="clone-cmd">git clone https://github.com/mohd-km/inbound-email-agent.git</code>
               <button type="button" class="copy-btn" id="copy-btn">Copy</button>
@@ -213,6 +209,15 @@
       const links = [...document.querySelectorAll('.mkm-secnav-link[href^="#"]')];
       const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
       if (!links.length || !targets.length) return;
+    const syncAtRest = () => {
+      const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const line = document.querySelector('.mkm-topbar').offsetHeight + 20;
+      const current = bottom ? links.at(-1) : links.filter(link =>
+        document.getElementById(link.hash.slice(1)).getBoundingClientRect().top <= line
+      ).at(-1) || links[0];
+      setActive(current.hash.slice(1));
+    };
+    document.addEventListener('scrollend', syncAtRest);
       const moveSlider = el => {
         if (!track || !slider || !el) return;
         track.classList.add('has-slider');
@@ -245,6 +250,18 @@
         targets.forEach(t => io.observe(t));
       }
     })();
+  </script>
+<script>
+    document.querySelectorAll('.mkm-secnav a[href^="#"], .hero-actions a[href^="#"]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+        const section = document.getElementById(link.hash.slice(1));
+        if (!section) return;
+        event.preventDefault();
+        if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+        section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      });
+    });
   </script>
 </body>
 </html>

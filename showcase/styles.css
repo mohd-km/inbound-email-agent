@@ -116,3 +116,9 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Inter'
 .copy-btn { background: rgba(255,255,255,0.14); color: #fff; border: 0; padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
 .footer-links { margin-top: 20px; font-size: 13px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
 .footer-links a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--border); }
+
+/* Portfolio reading width and aligned tool links */
+.hero .hero-thesis, .hero .hero-note { max-width: 860px; font-size: 17px; line-height: 1.6; }
+.surface-card { display: flex; flex-direction: column; align-items: stretch; }
+.tool-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
+.tool-actions a { font: 600 14px/1.5 'Inter', sans-serif; text-underline-offset: 3px; }
