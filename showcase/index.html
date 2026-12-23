@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/mkm-topbar.css" />
-  <link rel="stylesheet" href="/mkm-typography.css" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/mkm-topbar.css?v=20261223-m2" />
+  <link rel="stylesheet" href="/mkm-typography.css?v=20261223-m2" />
+  <link rel="stylesheet" href="/styles.css?v=20261223-m2" />
 </head>
 <body>
   <header class="mkm-topbar">
@@ -220,6 +220,7 @@
     });
     (function () {
       const track = document.getElementById('mkm-secnav-track');
+      const row = track?.closest('.mkm-secnav-inner');
       const slider = document.getElementById('mkm-secnav-slider');
       const links = [...document.querySelectorAll('.mkm-secnav-link[href^="#"]')];
       const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
@@ -239,6 +240,18 @@
     }, { passive: true });
       const moveSlider = el => {
         if (!track || !slider || !el) return;
+        if (window.innerWidth <= 640) {
+          const visible = row.getBoundingClientRect();
+          const pill = el.getBoundingClientRect();
+          if (pill.left < visible.left || pill.right > visible.right) {
+            row.scrollTo({
+              left: row.scrollLeft + (pill.left + pill.right - visible.left - visible.right) / 2,
+              behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+            });
+          }
+          return;
+        }
+
         track.classList.add('has-slider');
         slider.style.width = el.offsetWidth + 'px';
         slider.style.transform = 'translateX(' + (el.offsetLeft - 4) + 'px)';
