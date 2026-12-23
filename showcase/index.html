@@ -218,6 +218,10 @@
       setActive(current.hash.slice(1));
     };
     document.addEventListener('scrollend', syncAtRest);
+    const atBottom = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    document.addEventListener('scroll', () => {
+      if (atBottom()) syncAtRest();
+    }, { passive: true });
       const moveSlider = el => {
         if (!track || !slider || !el) return;
         track.classList.add('has-slider');
@@ -244,6 +248,7 @@
       window.addEventListener('resize', () => moveSlider(links.find(a => a.classList.contains('is-active')) || links[0]));
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(entries => {
+          if (atBottom()) return syncAtRest();
           const vis = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
           if (vis) setActive(vis.target.id);
         }, { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.25, 0.6] });
