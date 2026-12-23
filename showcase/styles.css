@@ -120,5 +120,46 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Inter'
 /* Portfolio reading width and aligned tool links */
 .hero .hero-thesis, .hero .hero-note { max-width: 860px; font-size: 17px; line-height: 1.6; }
 .surface-card { display: flex; flex-direction: column; align-items: stretch; }
-.tool-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
-.tool-actions a { font: 600 14px/1.5 'Inter', sans-serif; text-underline-offset: 3px; }
+
+.tool-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.tool-actions a {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.2;
+  text-decoration: none;
+  border: none;
+}
+
+.tool-actions .mkm-view {
+  justify-content: center;
+  padding: 8px 16px;
+  background: var(--card-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.tool-actions .mkm-gh-link {
+  gap: 6px;
+  padding: 7px 10px;
+  background: transparent;
+  color: #333330;
+  font-weight: 500;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.tool-actions .mkm-gh-link:hover,
+.tool-actions .mkm-gh-link:focus-visible {
+  color: #111111;
+  background: #f4f4f2;
+}
