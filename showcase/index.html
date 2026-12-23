@@ -45,8 +45,8 @@
       <div class="container">
         <div class="eyebrow">EMAIL TASKS</div>
         <h1 class="hero-title">Inbound Email Agent</h1>
-        <p class="hero-thesis">Forward an email with a short instruction, such as “summarise this invoice”. The assistant checks your address first, ignores duplicate messages and treats the forwarded email as reading material.</p>
-        <p class="hero-note"><strong>Open-source edition</strong> · Run it with your own inbox and choose which addresses can send tasks.</p>
+        <p class="hero-thesis">Inbound Email Agent turns a forwarded email into a task. It checks the sender’s address against a list of approved accounts and reads the note above the forwarded message to find out what the sender wants done.</p>
+        <p class="hero-thesis">For example, a note might ask for the amount and due date on an invoice. The assistant reads the invoice as source material, ignores instructions inside the quoted email and returns the details to a private workspace. A duplicate delivery does not start the task again.</p>
         <div class="hero-actions">
           <a href="#prototype" class="btn btn-primary">Try the live interactive prototype</a>
         </div>
@@ -96,17 +96,17 @@
           <div class="beat-card">
             <span class="beat-num">1</span>
             <h3>Check the sender</h3>
-            <p>The assistant checks the address and skips messages it has already seen.</p>
+            <p>The assistant checks the sending address before opening a task. It also checks the message ID, so a mail service retry cannot create a second copy of the same job.</p>
           </div>
           <div class="beat-card">
             <span class="beat-num">2</span>
             <h3>Separate instructions from quoted text</h3>
-            <p>Only the instruction you add above the forwarded email can start work.</p>
+            <p>The sender’s note sets the task. If the note asks for a summary and the forwarded thread asks for a payment, the assistant summarises the thread without acting on the payment request.</p>
           </div>
           <div class="beat-card">
             <span class="beat-num">3</span>
             <h3>Send back the result</h3>
-            <p>The assistant sends the finished result to Discord or Memory Hub.</p>
+            <p>The assistant returns the answer to Discord or Memory Hub. The sender can review the extracted dates or amounts there without replying to everyone on the original email.</p>
           </div>
         </div>
       </div>
