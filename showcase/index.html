@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <title>Inbound Email Agent | Mohammed KM</title>
-  <meta name="description" content="Forward an email with a short instruction, such as “summarise this invoice”. The assistant checks your address first, ignores duplicate messages and treats the forwarded email as reading material." />
+  <meta name="description" content="Forward an email to a worker after checking sender permissions. A repeated message ID can show the status of the original request." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/mkm-topbar.css?v=20261223-m2" />
-  <link rel="stylesheet" href="/mkm-typography.css?v=20261223-m2" />
-  <link rel="stylesheet" href="/styles.css?v=20261223-m2" />
+  <link rel="stylesheet" href="/mkm-topbar.css?v=20261223-lg1" />
+  <link rel="stylesheet" href="/mkm-typography.css?v=20261223-lg1" />
+  <link rel="stylesheet" href="/styles.css?v=20261223-lg1" />
 </head>
 <body>
   <header class="mkm-topbar">
@@ -45,8 +45,8 @@
       <div class="container">
         <div class="eyebrow">EMAIL TASKS</div>
         <h1 class="hero-title">Inbound Email Agent</h1>
-        <p class="hero-thesis">Inbound Email Agent turns a forwarded email into a task. It checks the sender’s address against a list of approved accounts and reads the note above the forwarded message to find out what the sender wants done.</p>
-        <p class="hero-thesis">For example, a note might ask for the amount and due date on an invoice. The assistant reads the invoice as source material, ignores instructions inside the quoted email and returns the details to a private workspace. A duplicate delivery does not start the task again.</p>
+        <p class="hero-thesis">I built a way to send work to an assistant by forwarding an email. My mail service verifies the sender, then the app checks whether that address has permission to start a task.</p>
+        <p class="hero-thesis">When a message carries an ID, the app records it before handing over the work. If the mail service sends the same ID again, I can see what happened to the first request without starting a second one.</p>
         <div class="hero-actions">
           <a href="#prototype" class="btn btn-primary">Try the live interactive prototype</a>
         </div>
@@ -60,7 +60,7 @@
             <div class="section-kicker">INTERACTIVE PROTOTYPE</div>
             <h2 class="section-title">Try forwarding a sample email</h2>
           </div>
-          <p class="section-desc">Compare a message from an approved address with one from an unknown sender. Send the same message twice to see how the second copy is handled.</p>
+          <p class="section-desc">An approved sender can forward someone else’s words. The receiving assistant still needs to distinguish the request from the material it refers to.</p>
         </div>
 
         <div class="device-stage">
@@ -75,7 +75,7 @@
               <span>Email Bridge</span>
             </div>
             <div class="device-screen" style="height:620px;">
-              <iframe src="/app/index.html" title="Inbound Email Agent interactive prototype" loading="eager"></iframe>
+              <iframe src="/app/index.html?v=20261223-lg1" title="Inbound Email Agent interactive prototype" loading="eager"></iframe>
             </div>
           </div>
         </div>
@@ -89,24 +89,23 @@
             <div class="section-kicker">HOW IT WORKS</div>
             <h2 class="section-title">How the assistant checks each email</h2>
           </div>
-          <p class="section-desc">
-            Only approved senders can start a task.</p>
+          <p class="section-desc">The mail service verifies the sender. The app checks whether that address can start a task.</p>
         </div>
         <div class="beats">
           <div class="beat-card">
             <span class="beat-num">1</span>
             <h3>Check the sender</h3>
-            <p>The assistant checks the sending address before opening a task. It also checks the message ID, so a mail service retry cannot create a second copy of the same job.</p>
+            <p>When an email carries a message ID, the app checks whether it has already received that ID.</p>
           </div>
           <div class="beat-card">
             <span class="beat-num">2</span>
-            <h3>Separate instructions from quoted text</h3>
-            <p>The sender’s note sets the task. If the note asks for a summary and the forwarded thread asks for a payment, the assistant summarises the thread without acting on the payment request.</p>
+            <h3>Define the assignment</h3>
+            <p>In this example, I ask for an invoice total and due date. The forwarded thread also asks for payment. Extracting those two details is the entire assignment.</p>
           </div>
           <div class="beat-card">
             <span class="beat-num">3</span>
-            <h3>Send back the result</h3>
-            <p>The assistant returns the answer to Discord or Memory Hub. The sender can review the extracted dates or amounts there without replying to everyone on the original email.</p>
+            <h3>Hand the message to a worker</h3>
+            <p>The app passes the subject and body to the worker you choose. You can connect a private channel for summaries or track the job’s status separately. If submission is uncertain, check the queue before trying again.</p>
           </div>
         </div>
       </div>
@@ -218,83 +217,8 @@
         setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
       } catch {}
     });
-    (function () {
-      const track = document.getElementById('mkm-secnav-track');
-      const row = track?.closest('.mkm-secnav-inner');
-      const slider = document.getElementById('mkm-secnav-slider');
-      const links = [...document.querySelectorAll('.mkm-secnav-link[href^="#"]')];
-      const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-      if (!links.length || !targets.length) return;
-    const syncAtRest = () => {
-      const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-      const line = document.querySelector('.mkm-topbar').offsetHeight + 20;
-      const current = bottom ? links.at(-1) : links.filter(link =>
-        document.getElementById(link.hash.slice(1)).getBoundingClientRect().top <= line
-      ).at(-1) || links[0];
-      setActive(current.hash.slice(1));
-    };
-    document.addEventListener('scrollend', syncAtRest);
-    const atBottom = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    document.addEventListener('scroll', () => {
-      if (atBottom()) syncAtRest();
-    }, { passive: true });
-      const moveSlider = el => {
-        if (!track || !slider || !el) return;
-        if (window.innerWidth <= 640) {
-          const visible = row.getBoundingClientRect();
-          const pill = el.getBoundingClientRect();
-          if (pill.left < visible.left || pill.right > visible.right) {
-            row.scrollTo({
-              left: row.scrollLeft + (pill.left + pill.right - visible.left - visible.right) / 2,
-              behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-            });
-          }
-          return;
-        }
 
-        track.classList.add('has-slider');
-        slider.style.width = el.offsetWidth + 'px';
-        slider.style.transform = 'translateX(' + (el.offsetLeft - 4) + 'px)';
-        slider.style.opacity = '1';
-      };
-      const setActive = id => {
-        let activeEl = null;
-        links.forEach(a => {
-          const on = a.getAttribute('href') === '#' + id;
-          a.classList.toggle('is-active', on);
-          if (on) {
-            a.setAttribute('aria-current', 'location');
-            activeEl = a;
-          } else {
-            a.removeAttribute('aria-current');
-          }
-        });
-        if (activeEl) moveSlider(activeEl);
-      };
-      links.forEach(a => a.addEventListener('click', () => setActive(a.getAttribute('href').slice(1))));
-      requestAnimationFrame(() => moveSlider(links.find(a => a.classList.contains('is-active')) || links[0]));
-      window.addEventListener('resize', () => moveSlider(links.find(a => a.classList.contains('is-active')) || links[0]));
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(entries => {
-          if (atBottom()) return syncAtRest();
-          const vis = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-          if (vis) setActive(vis.target.id);
-        }, { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.25, 0.6] });
-        targets.forEach(t => io.observe(t));
-      }
-    })();
   </script>
-<script>
-    document.querySelectorAll('.mkm-secnav a[href^="#"], .hero-actions a[href^="#"]').forEach(link => {
-      link.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
-        const section = document.getElementById(link.hash.slice(1));
-        if (!section) return;
-        event.preventDefault();
-        if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-        section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-      });
-    });
-  </script>
+  <script defer src="/section-nav.js?v=20261223-lg1"></script>
 </body>
 </html>

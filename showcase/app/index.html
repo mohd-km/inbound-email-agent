@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Inbound Email Agent</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261223-lg1" />
 </head>
 <body>
   <div class="mail-app">
     <header class="mail-head">
       <div>
-        <span class="mail-badge">SINGLE-OWNER VERIFIED GATE</span>
+        <span class="mail-badge">SAMPLE INBOX</span>
         <h1>Inbound Email Agent</h1>
       </div>
-      <div class="allow-pill">Allowlist: owner@example.com</div>
+      <div class="allow-pill">Approved address: owner@example.com</div>
     </header>
 
     <div class="mtabs" role="tablist">
@@ -22,12 +22,12 @@
     </div>
 
     <section class="mpanel" id="tab-inbox">
-      <div class="preset-label">Quick test scenarios (webhook auth + mailbox poller)</div>
+      <div class="preset-label">Choose a sample email</div>
       <div class="preset-row">
         <button type="button" class="pbtn" data-preset="owner">Verified owner task</button>
-        <button type="button" class="pbtn" data-preset="forward">Forwarded context (safe)</button>
-        <button type="button" class="pbtn" data-preset="duplicate">Duplicate Sent/Inbox</button>
-        <button type="button" class="pbtn pbtn-warn" data-preset="stranger">Unverified sender (blocked)</button>
+        <button type="button" class="pbtn" data-preset="forward">Forwarded invoice</button>
+        <button type="button" class="pbtn" data-preset="duplicate">Repeat message ID</button>
+        <button type="button" class="pbtn pbtn-warn" data-preset="stranger">Unknown sender</button>
       </div>
 
       <form id="mail-form" class="mail-form">
@@ -36,19 +36,19 @@
           <label>Subject<input type="text" id="f-subj" value="Summarize Q4 cloud spend and flag anomalies" required /></label>
         </div>
         <div class="field-row">
-          <label>Intake path<input type="text" id="f-source" value="Webhook Auth (x-webhook-secret)" /></label>
+          <label>Intake path<input type="text" id="f-source" value="Verified mail service" /></label>
           <label>Send results to<input type="text" id="f-sink" value="Discord + Memory Hub" /></label>
         </div>
         <label>Email body<textarea id="f-body" rows="3">Check this month's hosting bills, list any jump above 15%, and send me a 3-bullet summary.</textarea></label>
-        <button type="submit" class="send-btn">Deliver verified mail -> queue task</button>
+        <button type="submit" class="send-btn">Deliver sample email</button>
       </form>
 
       <div class="result-card" id="result-card">
         <div class="res-head">
           <span class="status-pill status-ok" id="res-status">READY</span>
-          <span class="res-route" id="res-route">Waiting for inbound webhook payload</span>
+          <span class="res-route" id="res-route">Waiting for a sample message</span>
         </div>
-        <div class="res-body" id="res-body">Pick a scenario or edit the email above and click Deliver to test the sender verification gate and local CLI dispatch.</div>
+        <div class="res-body" id="res-body">Choose an example or edit the email, then deliver it to see whether it starts a sample task.</div>
       </div>
     </section>
 
@@ -56,6 +56,6 @@
       <div id="audit-list" class="audit-list"></div>
     </section>
   </div>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=20261223-lg1"></script>
 </body>
 </html>
