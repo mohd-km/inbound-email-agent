@@ -13,12 +13,22 @@ A standalone, single-owner email-to-agent bridge. It accepts authenticated webho
 Requires Node.js 22.13 or newer. The test suite runs without credentials.
 
 ```sh
+git clone https://github.com/mohd-km/inbound-email-agent.git
+cd inbound-email-agent
 npm test
+npm run demo
+```
+
+`npm run demo` starts the local interactive console (`node server.mjs`) at `http://127.0.0.1:4176`.
+
+To run the production intake bridge:
+
+```sh
 npm run setup
 npm start
 ```
 
-The server listens on `127.0.0.1:4176` by default. Configure a random `WEBHOOK_SECRET` of at least 16 bytes and your exact `ALLOWED_SENDERS`. Configure your verified mail relay to send `POST /inbound` with the `x-webhook-secret` header and a JSON object such as:
+The webhook server (`npm start`, `node webhook.mjs`) listens on `127.0.0.1:4176` by default. Webhook mode requires a random `WEBHOOK_SECRET` of at least 16 bytes and your exact `ALLOWED_SENDERS`. Configure your verified mail relay to send `POST /inbound` with the `x-webhook-secret` header and a JSON object such as:
 
 ```json
 {"from":"owner@example.test","messageId":"unique-id@example.test","subject":"Project status","text":"Summarize the status."}
@@ -28,7 +38,7 @@ The mail relay must verify sender identity before attaching the shared secret. U
 
 ## Poll a mailbox
 
-Set `MAILBOX_ENDPOINT` to an HTTPS endpoint operated by your mail provider adapter, `MAILBOX_TOKEN` to its bearer token and `MAILBOX_TASK_ADDRESS` to the dedicated address that receives tasks. Run `npm start -- --poll-once` from your scheduler. The adapter receives separate `?folder=sent` and `?folder=inbox` reads. Each response is an array of recent messages with `messageId`, `from`, `to` (an address or address array), `subject`, `text`, and `verified: true` for sender identities the adapter has actually verified. The poller filters by task address, skips unverified mail and deduplicates messages between folders. Limit your adapter's lookback to the intended task interval.
+Set `MAILBOX_ENDPOINT` to an HTTPS endpoint operated by your mail provider adapter, `MAILBOX_TOKEN` to its bearer token and `MAILBOX_TASK_ADDRESS` to the dedicated address that receives tasks. Run `npm start -- --poll-once` from your scheduler. Polling mode does not require `WEBHOOK_SECRET` (it authenticates with `MAILBOX_TOKEN` instead). The adapter receives separate `?folder=sent` and `?folder=inbox` reads. Each response is an array of recent messages with `messageId`, `from`, `to` (an address or address array), `subject`, `text`, and `verified: true` for sender identities the adapter has actually verified. The poller filters by task address, skips unverified mail and deduplicates messages between folders. Limit your adapter's lookback to the intended task interval.
 
 ## Queue and result hooks
 
