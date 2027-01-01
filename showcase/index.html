@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Inbound Email Agent | Mohammed KM</title>
-  <meta name="description" content="Forward an email to a worker after checking sender permissions. A repeated message ID can show the status of the original request." />
+  <meta name="description" content="Forward an email to a worker after checking sender permissions. A repeated message ID can show the status of the original request. Plain commands run with zero model tokens and multi-part mail runs in parallel." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
@@ -35,6 +35,7 @@
           <span class="mkm-secnav-slider" id="mkm-secnav-slider" aria-hidden="true"></span>
           <a class="mkm-secnav-link is-active" href="#prototype" aria-current="location">Interactive Prototype</a>
           <a class="mkm-secnav-link" href="#how-it-works">How It Works</a>
+          <a class="mkm-secnav-link" href="#capabilities">Capabilities</a>
           <a class="mkm-secnav-link" href="#connected-tools">Connected Tools</a>
           <a class="mkm-secnav-link" href="#open-source">Open-Source Repository</a>
         </div>
@@ -107,6 +108,35 @@
             <span class="beat-num">3</span>
             <h3>Hand the message to a worker</h3>
             <p>The app passes the subject and body to the worker you choose. You can connect a private channel for summaries or track the job’s status separately. If submission is uncertain, check the queue before trying again.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="section section-bordered">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">STANDALONE FIRST</div>
+            <h2 class="section-title">Fast when the mail is simple, parallel when it is long</h2>
+          </div>
+          <p class="section-desc">Both steps run after the sender is verified. Switch either one off in your settings.</p>
+        </div>
+        <div class="beats">
+          <div class="beat-card">
+            <span class="beat-num">1</span>
+            <h3>Direct actions, zero tokens</h3>
+            <p>A mail that is only commands, such as <code>task: renew the domain</code> or <code>remind: 6pm call the bank</code>, is saved or triggered straight away. No model is called. If any line needs judgement, the whole mail goes to your agent instead.</p>
+          </div>
+          <div class="beat-card">
+            <span class="beat-num">2</span>
+            <h3>Parallel batching</h3>
+            <p>A mail with a numbered list is split into parts that run side by side. You get one reply with each part in order, and a retried mail never runs a part twice.</p>
+          </div>
+          <div class="beat-card">
+            <span class="beat-num">3</span>
+            <h3>Alone or paired</h3>
+            <p>It works on its own with your mail relay and a local coding tool. Pair it with Discord Agent for room updates, Memory Hub for task tracking, Finance Tracker for bank alerts, or Agent Intent Router for routing.</p>
           </div>
         </div>
       </div>

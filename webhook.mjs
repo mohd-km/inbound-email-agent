@@ -2,6 +2,8 @@ import { appendFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 import { authenticatedMailbox, createIntake, createWebhook, pollMailbox } from './intake.mjs';
+import { createDirectActions, fileHandlers, loadTriggers, withDirectActions } from './direct.mjs';
+import { withAutoBatch } from './batch.mjs';
 
 try { process.loadEnvFile(); } catch (error) { if (error.code !== 'ENOENT') throw error; }
 const port = Number(process.env.PORT ?? 4176);
@@ -19,8 +21,22 @@ const intake = createIntake({
   allowedSenders: (process.env.ALLOWED_SENDERS ?? '').split(','),
   audit: entry => appendFileSync(join(data, 'audit.jsonl'),
     JSON.stringify({ ts: new Date().toISOString(), ...entry }) + '\n', { mode: 0o600 }),
-  submit: ({ subject, text }) => runAgent(`Execute this verified owner email instruction and return a concise structured answer. Do not write email content into long-term memory.\nSubject: ${subject}\nBody:\n${text}`)
+  submit: buildSubmit()
 });
+
+function buildSubmit() {
+  const model = ({ subject, text }) => runAgent(`Execute this verified owner email instruction and return a concise structured answer. Do not write email content into long-term memory.\nSubject: ${subject}\nBody:\n${text}`);
+  let submit = model;
+  if (process.env.AUTO_BATCH !== '0') submit = withAutoBatch(submit, { maxParallel: Number(process.env.BATCH_MAX_PARALLEL) || 4 });
+  if (process.env.DIRECT_ACTIONS !== '0') {
+    const handlers = fileHandlers({
+      tasksFile: join(data, 'tasks.jsonl'), remindersFile: join(data, 'reminders.jsonl'),
+      triggers: loadTriggers(process.env.ACTION_TRIGGERS_FILE)
+    });
+    submit = withDirectActions(submit, createDirectActions({ handlers }));
+  }
+  return submit;
+}
 
 function runAgent(prompt) {
   return new Promise((resolve, reject) => {

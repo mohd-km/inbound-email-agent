@@ -13,5 +13,14 @@
   "license": "MIT",
   "engines": {
     "node": ">=22.13.0"
-  }
+  },
+  "keywords": [
+    "email",
+    "ai-agent",
+    "webhook",
+    "sender-verification",
+    "zero-dependency",
+    "batching",
+    "nodejs"
+  ]
 }
